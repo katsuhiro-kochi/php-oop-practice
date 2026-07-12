@@ -1,72 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ユーザー管理プログラム</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0066cc;
+            margin-top: 30px;
+        }
+        .user-info {
+            background-color: #f0f8ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+        .adult { color: #28a745; }
+        .minor { color: #dc3545; }
+    </style>
 </head>
-
 <body>
-    <h1>ユーザ管理プログラム</h1>
-    <?php
+    <div class="container">
+        <h1>ユーザー管理プログラム</h1>
 
-    class User
-    {
-        public string $name;
-        public int $age;
+        <?php
+        // Userクラスの定義
+        class User {
+            public $name;
+            public $age;
 
-        public function __construct(string $name, int $age)
-        {
+            // コンストラクタ
+            public function __construct($name, $age) {
+                $this->name = $name;
+                $this->age = $age;
+            }
 
-            $this->name = $name;
-            $this->age = $age;
-        }
+            // 自己紹介メソッド
+            public function introduce() {
+                echo "<div class='user-info'>";
+                echo "こんにちは、私は{$this->name}です。{$this->age}歳です。";
+                echo "</div>";
+            }
 
-        public function introduction()
-        {
-            echo "<p>こんにちは、私は$this->name です。 $this->age  歳です。</p>";
-        }
-        public function judgement()
-        {
-            if ($this->age >= 20) {
-                echo "<p>$this->name さんは成人です。</p>";
-            } else {
-                echo "<p>$this->name さんは未成年です。</p>";
+            // 成人判定メソッド
+            public function isAdult() {
+                return $this->age >= 18;
             }
         }
-    }
 
-    $users = [
-        ["name" => "田中太郎", "age" => 25],
-        ["name" => "佐藤花子", "age" => 17],
-        ["name" => "鈴木一郎", "age" => 30],
+        // ユーザーを作成
+        $user1 = new User("田中太郎", 25);
+        $user2 = new User("佐藤花子", 17);
+        $user3 = new User("鈴木一郎", 30);
 
-    ];
+        // 自己紹介
+        echo "<h2>自己紹介</h2>";
+        $user1->introduce();
+        $user2->introduce();
+        $user3->introduce();
 
-    echo "<h2>自己紹介</h2>";
-    foreach ($users as $userDate) {
-        $user = new User($userDate["name"], $userDate["age"]);
+        // 成人判定
+        echo "<h2>成人判定</h2>";
 
-
-        $user->introduction();
-    }
-
-    echo "<h2>成人判定</h2>";
-    foreach ($users as $userDate) {
-
-        $user = new User($userDate["name"], $userDate["age"]);
-
-
-        $user->judgement();
-
-
-    }
-
-
-
-
-    ?>
+        $users = [$user1, $user2, $user3];
+        foreach ($users as $user) {
+            if ($user->isAdult()) {
+                echo "<p class='adult'>✓ {$user->name}さんは成人です。</p>";
+            } else {
+                echo "<p class='minor'>✗ {$user->name}さんは未成年です。</p>";
+            }
+        }
+        ?>
+    </div>
 </body>
-
 </html>
